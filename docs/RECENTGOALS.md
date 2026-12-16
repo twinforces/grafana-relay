@@ -12,4 +12,4 @@ of a slice.
 
 **How:** UDP `:8125` (`name:1|m`, `name:244|ms`); POST `/mark` `/time`; GET `/health` `/metrics`; name gate `[A-Za-z0-9._-]`; dashboard `time() - grafana_relay_last_unix`.
 
-**Hash:** pending
+**Hash:** `fd583860c63236079926c1c53c03e0c0511d5d09`

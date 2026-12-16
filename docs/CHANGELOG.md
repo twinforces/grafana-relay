@@ -10,4 +10,4 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `cmd/grafana-relay`; `internal/ingest`; `internal/registry`; `grafana/dashboards/job-heartbeats.json`; `go test ./...`.
 
-**Hash:** pending
+**Hash:** `fd583860c63236079926c1c53c03e0c0511d5d09`
