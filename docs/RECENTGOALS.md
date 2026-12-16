@@ -4,6 +4,16 @@ Living scratchpad of current and recently completed work. Older entries move
 into [CHANGELOG.md](CHANGELOG.md). Hashes land here after the first commit
 of a slice.
 
+## metricsd why: accumulate, then flush on the minute (active)
+
+**What:** Justification matches Coda Hale: short jobs mark; one process holds meters; report once a minute.
+
+**Why:** A cron exit cannot flush a registry that lived in the JVM.
+
+**How:** 1m scrape; `docs/architecture/00-why.md`.
+
+**Hash:** pending
+
 ## First landing: Go UDP/HTTP heartbeat relay (active)
 
 **What:** One-language Go rewrite of twinforces/metricsd as a Grafana scrape relay: mark and time commands, last-seen unix gauges, timeshift alerts.

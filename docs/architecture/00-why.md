@@ -2,11 +2,15 @@
 
 ## Why this exists
 
-Cron, scripts, and one-shot tasks need a heartbeat Grafana can alert on. The old answer was [metricsd](https://github.com/sethfitz/metricsd) (Scala) flushing Coda Hale meters to Graphite. This repo is that job, rewritten as a relay: mark and time a command, scrape last-seen, fire when a named mark is stale.
+A cron job or shell script **runs once and quits**. Coda Hale / Yammer Metrics live in a long-running JVM: meters and timers accumulate in process, and a reporter **flushes once a minute** (the `ScheduledReporter` period; Graphite was the usual destination). A one-shot process has nowhere to accumulate and nothing left alive at the one-minute mark.
+
+[metricsd](https://github.com/sethfitz/metricsd) (Scala) was that long-lived process: UDP `mark` / `time` from scripts, Coda Hale registry in the daemon, flush to Graphite on the minute. This repo is the same relay in Go: ingest into one process, hold the registry, forward to Grafana. Prometheus scrape (default **1m**, same period as the Coda Hale reporter) is the forward path.
+
+Grafana can then timeshift last-seen. That is useful. It is not why the daemon exists. The daemon exists because short jobs cannot be the Metrics process.
 
 ## Why not Scala
 
-metricsd is a JVM process plus Graphite. Scripts and cron boxes should not boot a JVM to say "I ran." Scala plus Metrics plus Graphite is three moving parts for a boolean that is minutes late. Export failure in a heavy runtime is also a worse failure mode than a small Go daemon that keeps ingesting.
+metricsd is a JVM plus Graphite. Scripts should not boot a JVM to emit one mark. One Go binary holds the registry. Export failure in a heavy runtime is a worse failure mode than a small daemon that keeps ingesting.
 
 ## Why Go
 
@@ -14,7 +18,9 @@ One language for the daemon, the tests, and the HTTP API. Go ships a static bina
 
 ## Why Prometheus, not Graphite
 
-Grafana's native scrape path is Prometheus text. Graphite folders (`metrics.meter.<name>....`) were the 2011 destination. Last-seen age is a gauge Grafana already knows how to timeshift:
+Grafana's native scrape path is Prometheus text. Graphite folders (`metrics.meter.<name>....`) were the 2011 destination. Scrape interval should be **one minute**, matching Coda Hale's reporter. Between scrapes, this process is the accumulator.
+
+Last-seen age is a gauge Grafana can timeshift after the metrics are in Prometheus:
 
 ```
 time() - grafana_relay_last_unix

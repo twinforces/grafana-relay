@@ -1,5 +1,6 @@
-// grafana-relay accepts metricsd/statsd UDP and JSON HTTP heartbeats,
-// and exposes Prometheus /metrics so Grafana can timeshift stale jobs.
+// grafana-relay is the long-lived Metrics process for one-shot jobs.
+// Scripts mark/time over UDP or HTTP and quit. This process accumulates
+// and exposes Prometheus /metrics for a 1m scrape (Coda Hale reporter period).
 package main
 
 import (

@@ -1,12 +1,14 @@
 # grafana-relay
 
-A metricsd/statsd-compatible heartbeat relay in **one language (Go)**. Cron, scripts, and tasks **mark** and **time** themselves. Grafana scrapes Prometheus text and alerts when a named job is stale.
+A metricsd/statsd-compatible **accumulator** in **one language (Go)**. Cron and scripts **mark** and **time**, then exit. This process holds the registry and forwards to Grafana.
 
 This is a rewrite of [sethfitz/metricsd](https://github.com/sethfitz/metricsd) (Scala Graphite aggregator; twinforces contributed). Destination is Prometheus `/metrics`, not Graphite. MIT 2026 Pierce / twinforces.
 
 ## Why
 
-Jobs fail silent. A last-seen Unix gauge plus Grafana timeshift is enough:
+A one-shot job cannot be a Coda Hale Metrics process. Meters and timers have to accumulate somewhere that stays up. In Coda Hale that somewhere flushed **once a minute** (`ScheduledReporter`). metricsd was the long-lived JVM that took UDP marks from scripts and reported on that minute. grafana-relay is the same role: ingest here, scrape `/metrics` on a **1m** interval (that scrape is the forward).
+
+Timeshift on last-seen is a Grafana trick after the points exist:
 
 ```
 time() - grafana_relay_last_unix
@@ -45,7 +47,7 @@ go build -o grafana-relay ./cmd/grafana-relay
 ./grafana-relay -udp :8125 -http :8080
 ```
 
-Point Prometheus at `http://127.0.0.1:8080/metrics`. Import [grafana/dashboards/job-heartbeats.json](grafana/dashboards/job-heartbeats.json).
+Point Prometheus at `http://127.0.0.1:8080/metrics` with `scrape_interval: 1m` (Coda Hale reporter period). Import [grafana/dashboards/job-heartbeats.json](grafana/dashboards/job-heartbeats.json).
 
 ## UDP (metricsd / statsd)
 

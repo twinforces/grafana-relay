@@ -11,7 +11,7 @@
       "gridPos": { "h": 5, "w": 24, "x": 0, "y": 0 },
       "id": 1,
       "options": {
-        "content": "**Timeshift query** (seconds since last mark/time/counter):\n\n```\ntime() - grafana_relay_last_unix\n```\n\nAlert when a named job is stale (example: 1 hour):\n\n```\ntime() - grafana_relay_last_unix > 3600\n```\n\nThe gauge **value** is the job's last-seen Unix time. Do not use `timestamp(grafana_relay_last_unix)` for job staleness: that is scrape time, so it stays fresh while the relay is up even if the cron job died.\n\nNames are `[A-Za-z0-9._-]`, max 128. No `/` or query strings. Do not put run ids in `name`.",
+        "content": "This process is the accumulator. Cron marks and quits; Coda Hale reporters flushed **once a minute**; scrape `/metrics` on that period.\n\n**Timeshift** after points exist (seconds since last mark/time/counter):\n\n```\ntime() - grafana_relay_last_unix\n```\n\nAlert when a named job is stale (example: 1 hour):\n\n```\ntime() - grafana_relay_last_unix > 3600\n```\n\nThe gauge **value** is the job's last-seen Unix time. Do not use `timestamp(grafana_relay_last_unix)` for job staleness: that is scrape time, so it stays fresh while the relay is up even if the cron job died.\n\nNames are `[A-Za-z0-9._-]`, max 128. No `/` or query strings. Do not put run ids in `name`.",
         "mode": "markdown"
       },
       "title": "Why this dashboard",

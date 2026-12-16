@@ -2,6 +2,16 @@
 
 Long-term history. What / Why / How + git hash.
 
+## 2026-12-16 — metricsd why: accumulate, then flush on the minute
+
+**What:** Docs lead with the real metricsd job: one-shot scripts cannot hold a Coda Hale registry. This process accumulates. Forward is a **1m** Prometheus scrape, same period as `ScheduledReporter`.
+
+**Why:** Timeshift alerts are a Grafana trick after points exist. They are not why the daemon exists.
+
+**How:** `docs/architecture/00-why.md`, `CHOICES.md`, `README.md`; `go test ./...`.
+
+**Hash:** pending
+
 ## 2026-12-16 — First landing: Go UDP/HTTP heartbeat relay
 
 **What:** metricsd-compatible UDP ingest plus JSON `/mark` `/time`, Prometheus `/metrics`, and a Grafana last-seen dashboard.
