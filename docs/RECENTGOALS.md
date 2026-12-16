@@ -1,0 +1,15 @@
+# RECENTGOALS
+
+Living scratchpad of current and recently completed work. Older entries move
+into [CHANGELOG.md](CHANGELOG.md). Hashes land here after the first commit
+of a slice.
+
+## First landing: Go UDP/HTTP heartbeat relay (active)
+
+**What:** One-language Go rewrite of twinforces/metricsd as a Grafana scrape relay: mark and time commands, last-seen unix gauges, timeshift alerts.
+
+**Why:** Scala + JVM + Graphite is the wrong runtime for cron heartbeats. Prometheus last-seen is the Grafana path.
+
+**How:** UDP `:8125` (`name:1|m`, `name:244|ms`); POST `/mark` `/time`; GET `/health` `/metrics`; name gate `[A-Za-z0-9._-]`; dashboard `time() - grafana_relay_last_unix`.
+
+**Hash:** pending

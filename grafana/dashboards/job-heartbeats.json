@@ -1,0 +1,116 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "gridPos": { "h": 5, "w": 24, "x": 0, "y": 0 },
+      "id": 1,
+      "options": {
+        "content": "**Timeshift query** (seconds since last mark/time/counter):\n\n```\ntime() - grafana_relay_last_unix\n```\n\nAlert when a named job is stale (example: 1 hour):\n\n```\ntime() - grafana_relay_last_unix > 3600\n```\n\nThe gauge **value** is the job's last-seen Unix time. Do not use `timestamp(grafana_relay_last_unix)` for job staleness: that is scrape time, so it stays fresh while the relay is up even if the cron job died.\n\nNames are `[A-Za-z0-9._-]`, max 128. No `/` or query strings. Do not put run ids in `name`.",
+        "mode": "markdown"
+      },
+      "title": "Why this dashboard",
+      "type": "text"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": { "spanNulls": true },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 300 },
+              { "color": "red", "value": 3600 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 5 },
+      "id": 2,
+      "title": "Last-seen age (time() - grafana_relay_last_unix)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "time() - grafana_relay_last_unix",
+          "legendFormat": "{{name}}"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 300 },
+              { "color": "red", "value": 3600 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 14 },
+      "id": 3,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "orientation": "auto" },
+      "title": "Current age",
+      "type": "stat",
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "time() - grafana_relay_last_unix",
+          "legendFormat": "{{name}}"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "unit": "dateTimeAsIso" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 14 },
+      "id": 4,
+      "title": "Last seen (unix)",
+      "type": "table",
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "grafana_relay_last_unix",
+          "legendFormat": "{{name}}",
+          "instant": true,
+          "format": "table"
+        }
+      ]
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": ["grafana-relay", "heartbeats"],
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "type": "datasource",
+        "query": "prometheus",
+        "hide": 0,
+        "current": {},
+        "refresh": 1
+      }
+    ]
+  },
+  "time": { "from": "now-6h", "to": "now" },
+  "timezone": "utc",
+  "title": "Job heartbeats",
+  "uid": "grafana-relay-job-heartbeats",
+  "version": 1
+}

@@ -1,0 +1,22 @@
+# Binaries
+/grafana-relay
+/grafana-relay.exe
+bin/
+dist/
+*.exe
+
+# Tests and coverage
+*.test
+*.out
+coverage.*
+coverage.html
+
+# Go
+vendor/
+
+# OS / editor
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
