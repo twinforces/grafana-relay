@@ -10,7 +10,7 @@ Long-term history. What / Why / How + git hash.
 
 **How:** `docs/architecture/00-why.md`, `CHOICES.md`, `README.md`; `go test ./...`.
 
-**Hash:** pending
+**Hash:** `af0e0d13388158ee3f50aea394f819c803c19889`
 
 ## 2026-12-16 — First landing: Go UDP/HTTP heartbeat relay
 

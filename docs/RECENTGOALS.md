@@ -12,7 +12,7 @@ of a slice.
 
 **How:** 1m scrape; `docs/architecture/00-why.md`.
 
-**Hash:** pending
+**Hash:** `af0e0d13388158ee3f50aea394f819c803c19889`
 
 ## First landing: Go UDP/HTTP heartbeat relay (active)
 
